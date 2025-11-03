@@ -1,7 +1,8 @@
 import React, { useState } from "react";
 import "./AddTodoForm.css";
 
-export default function AddTodoForm({ onAdd }) {
+// export default function AddTodoForm({ onAdd }) {
+function AddTodoForm({ onAdd }) {
   const [text, setText] = useState("");
 
   const submit = (e) => {
@@ -24,3 +25,6 @@ export default function AddTodoForm({ onAdd }) {
     </form>
   );
 }
+
+// Мемоізація
+export default React.memo(AddTodoForm);

@@ -8,18 +8,15 @@ export default function useTodos() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  // Pagination state
   const [currentPage, setCurrentPage] = useState(1);
   const [limitPerPage, setLimitPerPage] = useState(10);
   const [totalTodos, setTotalTodos] = useState(0);
 
-  // Search state
   const [searchTerm, setSearchTerm] = useState("");
 
   const todosRef = useRef([]);
   useEffect(() => { todosRef.current = todos; }, [todos]);
 
-  // Calculate skip value for pagination
   const skip = (currentPage - 1) * limitPerPage;
 
   useEffect(() => {
@@ -49,7 +46,6 @@ export default function useTodos() {
     return () => { cancelled = true; };
   }, [currentPage, limitPerPage, skip]);
 
-  // Pagination functions
   const goToNextPage = useCallback(() => {
     const totalPages = Math.ceil(totalTodos / limitPerPage);
     if (currentPage < totalPages) {
@@ -65,10 +61,9 @@ export default function useTodos() {
 
   const setLimit = useCallback((limit) => {
     setLimitPerPage(limit);
-    setCurrentPage(1); // Reset to first page when changing limit
+    setCurrentPage(1);
   }, []);
 
-  // Search functionality - filter todos based on search term
   const filteredTodos = useMemo(() => {
     if (!searchTerm.trim()) return todos;
     return todos.filter(todo =>
@@ -139,15 +134,12 @@ export default function useTodos() {
     const item = todosRef.current.find((t) => t.id === id);
     if (!item) return;
 
-    // Always update the local state first
     setTodos((prev) => prev.map((t) => (t.id === id ? { ...t, text: newTitle } : t)));
 
-    // If it's a local todo, we're done
     if (item.isLocal) {
       return;
     }
 
-    // For API todos, make the API call
     const prev = todosRef.current;
     setIsLoading(true);
     try {
@@ -161,12 +153,10 @@ export default function useTodos() {
   }, []);
 
   return {
-    // Data
     todos: filteredTodos,
     isLoading,
     error,
 
-    // Pagination
     currentPage,
     limitPerPage,
     totalTodos,
@@ -174,11 +164,9 @@ export default function useTodos() {
     goToPrevPage,
     setLimit,
 
-    // Search
     searchTerm,
     setSearchTerm,
 
-    // CRUD operations
     addTodo,
     deleteTodo,
     toggleTodo,

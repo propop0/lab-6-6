@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useRef } from "react";
 import "./TodoItem.css";
 
-export default function TodoItem({ id, text, completed = false, onDelete, onToggle, onEdit }) {
+// export default function TodoItem({ id, text, completed = false, onDelete, onToggle, onEdit }) {
+function TodoItem({ id, text, completed = false, onDelete, onToggle, onEdit }) {
   const [isCompleted, setIsCompleted] = useState(!!completed);
   const [isEditing, setIsEditing] = useState(false);
   const [editText, setEditText] = useState(text);
@@ -108,3 +109,15 @@ export default function TodoItem({ id, text, completed = false, onDelete, onTogg
     </div>
   );
 }
+
+// export default React.memo(TodoItem);
+export default React.memo(TodoItem, (prevProps, nextProps) => {
+  return (
+    prevProps.id === nextProps.id &&
+    prevProps.text === nextProps.text &&
+    prevProps.completed === nextProps.completed &&
+    prevProps.onDelete === nextProps.onDelete &&
+    prevProps.onToggle === nextProps.onToggle &&
+    prevProps.onEdit === nextProps.onEdit
+  );
+});

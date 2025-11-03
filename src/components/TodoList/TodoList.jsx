@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useMemo } from "react";
 import useTodos from "../../hooks/useTodos";
 import TodoItem from "../TodoItem/TodoItem";
 import AddTodoForm from "../AddTodoForm/AddTodoForm";
@@ -25,9 +25,22 @@ export default function TodoList() {
     setLimit,
   } = useTodos();
 
+  const todoItems = useMemo(() => {
+    return todos.map((t) => (
+      <TodoItem
+        key={t.id}
+        id={t.id}
+        text={t.text}
+        completed={t.completed}
+        onDelete={deleteTodo}
+        onToggle={toggleTodo}
+        onEdit={editTodoTitle}
+      />
+    ));
+  }, [todos, deleteTodo, toggleTodo, editTodoTitle]);
+
   return (
     <>
-      {/* Fixed Loading Overlay */}
       {isLoading && (
         <div className="loading-overlay">
           <div className="loading-spinner">
@@ -39,7 +52,8 @@ export default function TodoList() {
 
       <section className="todo-list-root">
         <div className="add-wrap">
-          <AddTodoForm onAdd={(text) => addTodo(text)} />
+          {/* використов. addTodo напряму замість окремої ф-ції*/}
+          <AddTodoForm onAdd={addTodo} />
         </div>
 
         <SearchBar
@@ -55,17 +69,7 @@ export default function TodoList() {
               {searchTerm ? `No todos found matching "${searchTerm}"` : "No todos — add your first task!"}
             </p>
           ) : (
-            todos.map((t) => (
-              <TodoItem
-                key={t.id}
-                id={t.id}
-                text={t.text}
-                completed={t.completed}
-                onDelete={deleteTodo}
-                onToggle={toggleTodo}
-                onEdit={editTodoTitle}
-              />
-            ))
+            todoItems
           )}
         </div>
 
